@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "https://smart-job-tracker-2-cv8u.onrender.com/api";
 
 const authSection = document.querySelector("#authSection");
 const dashboardSection = document.querySelector("#dashboardSection");
