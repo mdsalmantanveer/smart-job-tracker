@@ -322,6 +322,11 @@ def resume_feedback():
     )
 
 
+@app.route("/")
+def home():
+    return "Smart Job Tracker Backend is running 🚀"
+
+
 if __name__ == "__main__":
     setup_indexes()
     port = int(os.environ.get("PORT", 5000))
