@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Job Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="authSection" class="auth-layout">
+      <div class="brand-panel">
+        <p class="eyebrow">Smart Job Tracker</p>
+        <h1>Track every opportunity from applied to selected.</h1>
+        <p>Keep your job and internship applications organized with a simple dashboard, filters, CSV export, and resume keyword feedback.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs">
+          <button id="loginTab" class="tab active" type="button">Login</button>
+          <button id="registerTab" class="tab" type="button">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>Email
+            <input type="email" id="loginEmail" required>
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" required>
+          </label>
+          <button type="submit" class="primary-button">Login</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>Name
+            <input type="text" id="registerName" required>
+          </label>
+          <label>Email
+            <input type="email" id="registerEmail" required>
+          </label>
+          <label>Password
+            <input type="password" id="registerPassword" minlength="6" required>
+          </label>
+          <button type="submit" class="primary-button">Create Account</button>
+        </form>
+
+        <p id="authMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="dashboardSection" class="dashboard hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>Smart Job Tracker</h1>
+        </div>
+        <div class="user-actions">
+          <span id="userName"></span>
+          <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Total</span>
+          <strong id="totalApplications">0</strong>
+        </article>
+        <article class="stat-card status-applied">
+          <span>Applied</span>
+          <strong id="appliedCount">0</strong>
+        </article>
+        <article class="stat-card status-interview">
+          <span>Interview</span>
+          <strong id="interviewCount">0</strong>
+        </article>
+        <article class="stat-card status-selected">
+          <span>Selected</span>
+          <strong id="selectedCount">0</strong>
+        </article>
+        <article class="stat-card status-rejected">
+          <span>Rejected</span>
+          <strong id="rejectedCount">0</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <h2 id="jobFormTitle">Add Application</h2>
+          <form id="jobForm" class="job-form">
+            <input type="hidden" id="jobId">
+            <label>Company
+              <input type="text" id="company" required>
+            </label>
+            <label>Role
+              <input type="text" id="role" required>
+            </label>
+            <label>Date
+              <input type="date" id="date" required>
+            </label>
+            <label>Status
+              <select id="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Save</button>
+              <button id="cancelEditButton" type="button" class="secondary-button hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel wide-panel">
+          <div class="panel-header">
+            <h2>Applications</h2>
+            <button id="exportButton" class="secondary-button" type="button">Export CSV</button>
+          </div>
+
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search by company">
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="empty-state hidden">No applications found.</p>
+        </div>
+      </section>
+
+      <section class="panel resume-panel">
+        <h2>AI Resume Feedback</h2>
+        <p class="panel-note">This simple helper compares resume text with a job description and shows matched or missing keywords.</p>
+        <div class="resume-grid">
+          <label>Resume Text
+            <textarea id="resumeText" rows="7"></textarea>
+          </label>
+          <label>Job Description
+            <textarea id="jobDescription" rows="7"></textarea>
+          </label>
+        </div>
+        <button id="feedbackButton" class="primary-button" type="button">Get Feedback</button>
+        <div id="feedbackResult" class="feedback-result hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
